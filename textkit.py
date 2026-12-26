@@ -78,3 +78,10 @@ def slugify(text: str) -> str:
 def unslugify(text: str) -> str:
     """Return the words of a hyphenated text, joined with one space."""
     return " ".join(text.replace("-", " ").split())
+
+
+def truncate_words(text: str, count: int) -> str:
+    """Return up to the first `count` words, joined with one space."""
+    if count < 0:
+        raise ValueError("count must not be negative")
+    return " ".join(text.split()[:count])
