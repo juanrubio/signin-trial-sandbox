@@ -40,3 +40,25 @@ def count_lines(text: str) -> int:
 def reverse_words(text: str) -> str:
     """Return the words in the opposite order, joined with one space."""
     return " ".join(reversed(text.split()))
+
+
+def wrap_text(text: str, width: int) -> str:
+    """Wrap each line at word boundaries. Keep long words and empty lines."""
+    if width < 1:
+        raise ValueError("width must be at least 1")
+
+    lines = []
+    for line in text.replace("\r\n", "\n").replace("\r", "\n").split("\n"):
+        words = []
+        length = 0
+        for word in line.split():
+            if words and length + 1 + len(word) > width:
+                lines.append(" ".join(words))
+                words = []
+                length = 0
+            if words:
+                length += 1
+            words.append(word)
+            length += len(word)
+        lines.append(" ".join(words))
+    return "\n".join(lines)

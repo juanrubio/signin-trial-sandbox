@@ -88,5 +88,45 @@ class ReverseWordsTest(unittest.TestCase):
         self.assertEqual(textkit.reverse_words(" \t\n "), "")
 
 
+class WrapTextTest(unittest.TestCase):
+    def test_empty_text(self):
+        self.assertEqual(textkit.wrap_text("", 5), "")
+
+    def test_exact_fit(self):
+        self.assertEqual(textkit.wrap_text("one two", 7), "one two")
+
+    def test_wraps_before_the_next_word(self):
+        self.assertEqual(textkit.wrap_text("one two", 6), "one\ntwo")
+
+    def test_fills_each_line_in_order(self):
+        self.assertEqual(textkit.wrap_text("a bb c dd e", 4), "a bb\nc dd\ne")
+
+    def test_keeps_long_words_whole(self):
+        self.assertEqual(textkit.wrap_text("a well-known word b", 3), "a\nwell-known\nword\nb")
+
+    def test_width_one(self):
+        self.assertEqual(textkit.wrap_text("ab c d", 1), "ab\nc\nd")
+
+    def test_normalizes_spaces_and_tabs(self):
+        self.assertEqual(textkit.wrap_text("  a\tb   c ", 3), "a b\nc")
+
+    def test_keeps_empty_lines_and_final_newline(self):
+        self.assertEqual(textkit.wrap_text("\na b\n\n\nc\n", 1), "\na\nb\n\n\nc\n")
+
+    def test_preserves_line_boundaries(self):
+        self.assertEqual(textkit.wrap_text("a\r\nb\r \tc\nd", 10), "a\nb\nc\nd")
+
+    def test_whitespace_only_line(self):
+        self.assertEqual(textkit.wrap_text("a\n \t\nb", 3), "a\n\nb")
+
+    def test_zero_width_even_for_empty_text(self):
+        with self.assertRaises(ValueError):
+            textkit.wrap_text("", 0)
+
+    def test_negative_width(self):
+        with self.assertRaises(ValueError):
+            textkit.wrap_text("abc", -1)
+
+
 if __name__ == "__main__":
     unittest.main()
