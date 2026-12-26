@@ -162,5 +162,27 @@ class UnslugifyTest(unittest.TestCase):
         self.assertEqual(textkit.unslugify(" - -- "), "")
 
 
+class TruncateWordsTest(unittest.TestCase):
+    def test_keeps_first_words_and_punctuation(self):
+        self.assertEqual(textkit.truncate_words("One, TWO! three", 2), "One, TWO!")
+
+    def test_joins_words_with_one_space(self):
+        self.assertEqual(textkit.truncate_words("  a\tb  \nc ", 3), "a b c")
+
+    def test_count_above_word_count(self):
+        self.assertEqual(textkit.truncate_words("one   two", 5), "one two")
+
+    def test_zero_count(self):
+        self.assertEqual(textkit.truncate_words("one two", 0), "")
+
+    def test_text_without_words(self):
+        self.assertEqual(textkit.truncate_words("", 2), "")
+        self.assertEqual(textkit.truncate_words(" \t\n", 2), "")
+
+    def test_rejects_negative_count(self):
+        with self.assertRaises(ValueError):
+            textkit.truncate_words("one two", -1)
+
+
 if __name__ == "__main__":
     unittest.main()
