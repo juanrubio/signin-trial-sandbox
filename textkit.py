@@ -6,3 +6,17 @@ def shorten(text: str, limit: int) -> str:
     if limit < 0:
         raise ValueError("limit must not be negative")
     return text[:limit]
+
+
+def title_case(text: str) -> str:
+    """Uppercase the first letter of each whitespace-separated word."""
+    result = []
+    first_letter = True
+    for char in text:
+        if char.isspace():
+            first_letter = True
+        elif first_letter and char.isalpha():
+            char = char.upper()
+            first_letter = False
+        result.append(char)
+    return "".join(result)
