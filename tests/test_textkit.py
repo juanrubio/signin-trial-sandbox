@@ -128,5 +128,24 @@ class WrapTextTest(unittest.TestCase):
             textkit.wrap_text("abc", -1)
 
 
+class SlugifyTest(unittest.TestCase):
+    def test_joins_lower_case_words_with_a_hyphen(self):
+        self.assertEqual(textkit.slugify("One TWO  three"), "one-two-three")
+
+    def test_punctuation_separates_words(self):
+        self.assertEqual(textkit.slugify("  Hello, World! "), "hello-world")
+        self.assertEqual(textkit.slugify("don't_stop -- now"), "don-t-stop-now")
+
+    def test_keeps_digits_and_non_ascii_letters(self):
+        self.assertEqual(textkit.slugify("Caf\u00e9 No. 42"), "caf\u00e9-no-42")
+
+    def test_keeps_combining_marks_in_a_word(self):
+        self.assertEqual(textkit.slugify("Cafe\u0301 ok"), "cafe\u0301-ok")
+
+    def test_text_without_words_gives_empty_text(self):
+        self.assertEqual(textkit.slugify(""), "")
+        self.assertEqual(textkit.slugify(" -- !? "), "")
+
+
 if __name__ == "__main__":
     unittest.main()

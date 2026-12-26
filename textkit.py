@@ -1,5 +1,7 @@
 """Small text helpers. Only the Python standard library."""
 
+import unicodedata
+
 
 def shorten(text: str, limit: int) -> str:
     """Return the text, cut to at most `limit` characters."""
@@ -62,3 +64,12 @@ def wrap_text(text: str, width: int) -> str:
             length += len(word)
         lines.append(" ".join(words))
     return "\n".join(lines)
+
+
+def slugify(text: str) -> str:
+    """Return the lower-case words of the text, joined with a hyphen.
+
+    A word is a run of letters, digits and combining marks.
+    """
+    kept = (c if unicodedata.category(c)[0] in "LMN" else " " for c in text.lower())
+    return "-".join("".join(kept).split())
