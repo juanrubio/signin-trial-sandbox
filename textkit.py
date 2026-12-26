@@ -73,3 +73,8 @@ def slugify(text: str) -> str:
     """
     kept = (c if unicodedata.category(c)[0] in "LMN" else " " for c in text.lower())
     return "-".join("".join(kept).split())
+
+
+def unslugify(text: str) -> str:
+    """Return the words of a hyphenated text, joined with one space."""
+    return " ".join(text.replace("-", " ").split())
