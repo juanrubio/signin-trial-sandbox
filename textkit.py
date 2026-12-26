@@ -25,3 +25,8 @@ def title_case(text: str) -> str:
 def word_count(text: str) -> int:
     """Return the number of words, separated by any white space."""
     return len(text.split())
+
+
+def is_blank(text: str) -> bool:
+    """Return True if the text is empty or contains only whitespace."""
+    return not text or text.isspace()
