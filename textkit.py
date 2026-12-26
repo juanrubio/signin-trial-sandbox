@@ -30,3 +30,8 @@ def word_count(text: str) -> int:
 def is_blank(text: str) -> bool:
     """Return True if the text is empty or contains only whitespace."""
     return not text or text.isspace()
+
+
+def count_lines(text: str) -> int:
+    """Return the number of lines. A final line ending adds no line."""
+    return len(text.splitlines())

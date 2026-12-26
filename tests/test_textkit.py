@@ -58,5 +58,20 @@ class IsBlankTest(unittest.TestCase):
         self.assertIs(textkit.is_blank(" \t0\n"), False)
 
 
+class CountLinesTest(unittest.TestCase):
+    def test_empty_text_has_no_lines(self):
+        self.assertEqual(textkit.count_lines(""), 0)
+
+    def test_counts_lines(self):
+        self.assertEqual(textkit.count_lines("one\ntwo\r\nthree"), 3)
+
+    def test_final_line_ending_adds_no_line(self):
+        self.assertEqual(textkit.count_lines("one\ntwo\n"), 2)
+
+    def test_counts_empty_lines(self):
+        self.assertEqual(textkit.count_lines("\n"), 1)
+        self.assertEqual(textkit.count_lines("one\n\ntwo"), 3)
+
+
 if __name__ == "__main__":
     unittest.main()
