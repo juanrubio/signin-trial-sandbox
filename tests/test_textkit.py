@@ -44,5 +44,19 @@ class WordCountTest(unittest.TestCase):
         self.assertEqual(textkit.word_count(" one two\tthree\n\nfour "), 4)
 
 
+class IsBlankTest(unittest.TestCase):
+    def test_empty_text_is_blank(self):
+        self.assertIs(textkit.is_blank(""), True)
+
+    def test_mixed_whitespace_is_blank(self):
+        self.assertIs(textkit.is_blank(" \t\n\u00a0"), True)
+
+    def test_plain_text_is_not_blank(self):
+        self.assertIs(textkit.is_blank("hello"), False)
+
+    def test_whitespace_around_text_does_not_make_it_blank(self):
+        self.assertIs(textkit.is_blank(" \t0\n"), False)
+
+
 if __name__ == "__main__":
     unittest.main()
