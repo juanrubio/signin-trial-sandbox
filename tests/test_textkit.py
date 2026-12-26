@@ -147,5 +147,20 @@ class SlugifyTest(unittest.TestCase):
         self.assertEqual(textkit.slugify(" -- !? "), "")
 
 
+class UnslugifyTest(unittest.TestCase):
+    def test_changes_hyphens_to_spaces(self):
+        self.assertEqual(textkit.unslugify("one-two-three"), "one two three")
+
+    def test_extra_hyphens_and_white_space_add_no_space(self):
+        self.assertEqual(textkit.unslugify("--one -- two- \tthree--"), "one two three")
+
+    def test_keeps_the_letter_case(self):
+        self.assertEqual(textkit.unslugify("One-TWO"), "One TWO")
+
+    def test_text_without_words_gives_empty_text(self):
+        self.assertEqual(textkit.unslugify(""), "")
+        self.assertEqual(textkit.unslugify(" - -- "), "")
+
+
 if __name__ == "__main__":
     unittest.main()
