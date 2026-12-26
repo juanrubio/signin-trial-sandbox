@@ -73,5 +73,20 @@ class CountLinesTest(unittest.TestCase):
         self.assertEqual(textkit.count_lines("one\n\ntwo"), 3)
 
 
+class ReverseWordsTest(unittest.TestCase):
+    def test_reverses_the_word_order(self):
+        self.assertEqual(textkit.reverse_words("one two three"), "three two one")
+
+    def test_joins_with_one_space(self):
+        self.assertEqual(textkit.reverse_words("  one \t two\n\nthree "), "three two one")
+
+    def test_keeps_a_single_word(self):
+        self.assertEqual(textkit.reverse_words("one"), "one")
+
+    def test_empty_and_white_space_give_empty_text(self):
+        self.assertEqual(textkit.reverse_words(""), "")
+        self.assertEqual(textkit.reverse_words(" \t\n "), "")
+
+
 if __name__ == "__main__":
     unittest.main()
