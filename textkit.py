@@ -35,3 +35,8 @@ def is_blank(text: str) -> bool:
 def count_lines(text: str) -> int:
     """Return the number of lines. A final line ending adds no line."""
     return len(text.splitlines())
+
+
+def reverse_words(text: str) -> str:
+    """Return the words in the opposite order, joined with one space."""
+    return " ".join(reversed(text.split()))
