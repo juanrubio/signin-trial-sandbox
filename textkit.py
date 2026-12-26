@@ -20,3 +20,8 @@ def title_case(text: str) -> str:
             first_letter = False
         result.append(char)
     return "".join(result)
+
+
+def word_count(text: str) -> int:
+    """Return the number of words, separated by any white space."""
+    return len(text.split())
